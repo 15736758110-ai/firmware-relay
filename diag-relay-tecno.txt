@@ -1,11 +1,11 @@
 size 6680808254 parts 4
 ok relay-tecno_03.part 703925054
-ok relay-tecno_00.part 1992294400
 ok relay-tecno_01.part 1992294400
+ok relay-tecno_00.part 1992294400
 ok relay-tecno_02.part 1992294400
 py_exit=0
--rw-r--r-- 1 runner runner 1992294400 Dec 31 17:26 relay-tecno_00.part
--rw-r--r-- 1 runner runner 1992294400 Dec 31 17:27 relay-tecno_01.part
--rw-r--r-- 1 runner runner 1992294400 Dec 31 17:27 relay-tecno_02.part
--rw-r--r-- 1 runner runner  703925054 Dec 31 17:21 relay-tecno_03.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 18:08 relay-tecno_00.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 18:08 relay-tecno_01.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 18:09 relay-tecno_02.part
+-rw-r--r-- 1 runner runner  703925054 Dec 31 18:03 relay-tecno_03.part
 upload_exit=0
