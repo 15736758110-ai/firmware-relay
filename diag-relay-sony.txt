@@ -1,0 +1,15 @@
+size 3194818560 parts 2
+curl: (28) Operation timed out after 3000018 milliseconds with 650409964 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000027 milliseconds with 649099253 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000018 milliseconds with 1146075116 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000035 milliseconds with 1189869557 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000000 milliseconds with 996980716 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000013 milliseconds with 1004222453 out of 1992294400 bytes received
+curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+curl: (28) Operation timed out after 3000064 milliseconds with 897333228 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000024 milliseconds with 868136949 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000034 milliseconds with 781055980 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000016 milliseconds with 790771701 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000019 milliseconds with 648394732 out of 1202524160 bytes received
+curl: (28) Operation timed out after 3000014 milliseconds with 654948341 out of 1992294400 bytes received
