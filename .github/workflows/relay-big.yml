@@ -1,0 +1,41 @@
+name: relay-big
+on:
+  push:
+    paths:
+      - 'big/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - tag: relay-xiaomi
+            url: "https://archive.org/download/hyperos-unicorn-15-os-2.0.3.0.-vlecnxm-ab-20261113-beyond-gsi/Hyperos-unicorn-15-OS2.0.3.0.VLECNXM-AB-20261113-BeyondGSI.img"
+          - tag: relay-samsung
+            url: "https://archive.org/download/oneui-b-6q-16-f-741-bxxu-2-cyd-7-ab-20250415-mystic-gsi/Oneui-b6q-16-F741BXXU2CYD7-AB-20250415-MysticGSI.zip"
+          - tag: relay-sony
+            url: "https://archive.org/download/xperiagsiaemulatorplus/XperiaUI-13.0-AB-13-20230720-NipponGSI.img"
+    steps:
+      - name: Download whole file
+        env:
+          TAG: ${{ matrix.tag }}
+          URL: ${{ matrix.url }}
+        run: |
+          set -x
+          curl -L --fail --retry 10 --retry-delay 10 --retry-all-errors --connect-timeout 30 --max-time 7000 -o "$TAG.image" "$URL"
+          ls -l "$TAG.image"
+          split -b 1900M -d -a 2 --additional-suffix=.part "$TAG.image" "${TAG}_"
+          ls -l *.part
+          rm -f "$TAG.image"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create ${{ matrix.tag }} --title ${{ matrix.tag }} --notes relay || true
+          gh release upload ${{ matrix.tag }} *.part --clobber
