@@ -1,0 +1,54 @@
+name: firmware-relay
+on:
+  push:
+    paths:
+      - 'queue/**.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - id: m
+        run: |
+          python3 - > matrix.json <<'PY'
+          import json, glob, subprocess
+          files = subprocess.run(["git","diff","--name-only","HEAD~1","HEAD","--","queue"],capture_output=True,text=True).stdout.split()
+          files = [f for f in files if f.endswith('.json')]
+          if not files:
+              files = glob.glob('queue/*.json')
+          items = [json.load(open(f)) for f in files]
+          print(json.dumps({"include": items}))
+          PY
+          cat matrix.json
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Install aria2
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq aria2
+      - name: Download
+        run: aria2c -x16 -s16 -k1M --max-tries=20 --retry-wait=5 --timeout=60 --file-allocation=none -o "${{ matrix.name }}" "${{ matrix.url }}"
+      - name: Verify
+        run: |
+          if [ -n "${{ matrix.sha256 }}" ]; then echo "${{ matrix.sha256 }}  ${{ matrix.name }}" | sha256sum -c -; fi
+          if [ -n "${{ matrix.md5 }}" ]; then echo "${{ matrix.md5 }}  ${{ matrix.name }}" | md5sum -c -; fi
+      - name: Split
+        run: split -b 1900M -d -a 2 --additional-suffix=.part "${{ matrix.name }}" "${{ matrix.tag }}_"
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ matrix.tag }}" --title "${{ matrix.tag }}" --notes "relay" || true
+          gh release upload "${{ matrix.tag }}" *.part --clobber
