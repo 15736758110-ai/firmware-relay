@@ -1,0 +1,9 @@
+size 5201863602 parts 3
+ok relay-oneplus_00.part 1992294400
+ok relay-oneplus_02.part 1217274802
+ok relay-oneplus_01.part 1992294400
+py_exit=0
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 17:18 relay-oneplus_00.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 17:30 relay-oneplus_01.part
+-rw-r--r-- 1 runner runner 1217274802 Dec 31 17:28 relay-oneplus_02.part
+upload_exit=0
