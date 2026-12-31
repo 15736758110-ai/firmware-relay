@@ -1,0 +1,5 @@
+size 1162317454 parts 1
+ok relay-blackberry_00.part 1162317454
+py_exit=0
+-rw-r--r-- 1 runner runner 1162317454 Dec 31 17:28 relay-blackberry_00.part
+upload_exit=0
