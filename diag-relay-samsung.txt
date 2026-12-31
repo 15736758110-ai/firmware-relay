@@ -1,0 +1,22 @@
+size 4492318890 parts 3
+curl: (28) Operation timed out after 3000011 milliseconds with 241694709 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000028 milliseconds with 238254077 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000039 milliseconds with 237090804 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000070 milliseconds with 396163061 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000063 milliseconds with 382416893 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000055 milliseconds with 388528116 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000000 milliseconds with 380254196 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000020 milliseconds with 383481845 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000022 milliseconds with 379287549 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000018 milliseconds with 340506612 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000068 milliseconds with 337131509 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000083 milliseconds with 338196477 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000066 milliseconds with 335624180 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000023 milliseconds with 331905013 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000059 milliseconds with 332183549 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000027 milliseconds with 269826036 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000041 milliseconds with 269973493 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000091 milliseconds with 263845885 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000059 milliseconds with 246577140 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000070 milliseconds with 244398069 out of 507730090 bytes received
+curl: (28) Operation timed out after 3000064 milliseconds with 244643837 out of 1992294400 bytes received
