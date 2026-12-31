@@ -1,0 +1,71 @@
+name: relay-batch
+on:
+  push:
+    paths:
+      - 'batch/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - tag: relay-xiaomi
+            url: "https://archive.org/download/hyperos-unicorn-15-os-2.0.3.0.-vlecnxm-ab-20261113-beyond-gsi/Hyperos-unicorn-15-OS2.0.3.0.VLECNXM-AB-20261113-BeyondGSI.img"
+          - tag: relay-samsung
+            url: "https://archive.org/download/oneui-b-6q-16-f-741-bxxu-2-cyd-7-ab-20250415-mystic-gsi/Oneui-b6q-16-F741BXXU2CYD7-AB-20250415-MysticGSI.zip"
+          - tag: relay-sony
+            url: "https://archive.org/download/xperiagsiaemulatorplus/XperiaUI-13.0-AB-13-20230720-NipponGSI.img"
+          - tag: relay-blackberry
+            url: "https://archive.org/download/blackberry10-device-simulator/BlackBerry10Simulator-Installer-BB10_3_1-2576-Linux-201503090030.bin"
+          - tag: relay-win10m
+            url: "https://archive.org/download/Windows10MobileBuild14393/Windows10MobileBuild14393.zip"
+          - tag: relay-oneplus
+            url: "https://downloads.sourceforge.net/project/mystic-gsi-updates/Oxygen/Oxygenos-OP595DL1-16-1763388908922-AB-20260104-MysticGSI.zip"
+          - tag: relay-oppo
+            url: "https://downloads.sourceforge.net/project/mystic-gsi-updates/ColorOS/Coloros-OP64DDL1-16-1769698117230-AB-20260315-MysticGSI.zip"
+          - tag: relay-tecno
+            url: "https://downloads.sourceforge.net/project/nopsgsi/Hios-TECNO-CM5-15-112074-AB-20261211-NOPSGSI.zip"
+          - tag: relay-infinix
+            url: "https://downloads.sourceforge.net/project/nopsgsi/xos-Infinix-X6882-14-260116V1721-AB-20261129-nopsgsi.zip"
+    steps:
+      - name: Fetch in chunks
+        env:
+          TAG: ${{ matrix.tag }}
+          URL: ${{ matrix.url }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from concurrent.futures import ThreadPoolExecutor
+          url = os.environ['URL']; tag = os.environ['TAG']
+          head = subprocess.run(['curl','-sIL','--max-time','90',url], capture_output=True, text=True).stdout
+          size = None
+          for line in head.splitlines():
+              if line.lower().startswith('content-length:'):
+                  size = int(line.split(':')[1].strip())
+          if not size:
+              raise SystemExit('no content-length for ' + url)
+          C = 1992294400
+          n = (size + C - 1) // C
+          print('size', size, 'parts', n, flush=True)
+          def get(i):
+              s = i * C; e = min(s + C - 1, size - 1); want = e - s + 1
+              f = '%s_%02d.part' % (tag, i)
+              for _ in range(6):
+                  subprocess.run(['curl','-sSL','--retry','3','--retry-delay','5','--max-time','3000','-r','%d-%d' % (s,e),'-o',f,url])
+                  if os.path.exists(f) and os.path.getsize(f) == want:
+                      print('ok', f, want, flush=True); return
+              raise SystemExit('failed part ' + f)
+          with ThreadPoolExecutor(8) as ex:
+              list(ex.map(get, range(n)))
+          PY
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create ${{ matrix.tag }} --title ${{ matrix.tag }} --notes relay || true
+          gh release upload ${{ matrix.tag }} *.part --clobber
