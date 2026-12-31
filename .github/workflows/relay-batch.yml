@@ -33,12 +33,14 @@ jobs:
           - tag: relay-infinix
             url: "https://downloads.sourceforge.net/project/nopsgsi/xos-Infinix-X6882-14-260116V1721-AB-20261129-nopsgsi.zip"
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch in chunks
         env:
           TAG: ${{ matrix.tag }}
           URL: ${{ matrix.url }}
         run: |
-          python3 - <<'PY'
+          set +e
+          python3 - > "diag-$TAG.txt" 2>&1 <<'PY'
           import os, subprocess
           from concurrent.futures import ThreadPoolExecutor
           url = os.environ['URL']; tag = os.environ['TAG']
@@ -63,9 +65,24 @@ jobs:
           with ThreadPoolExecutor(8) as ex:
               list(ex.map(get, range(n)))
           PY
+          echo "py_exit=$?" >> "diag-$TAG.txt"
+          ls -l *.part >> "diag-$TAG.txt" 2>&1
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create ${{ matrix.tag }} --title ${{ matrix.tag }} --notes relay || true
-          gh release upload ${{ matrix.tag }} *.part --clobber
+          if ls *.part >/dev/null 2>&1; then
+            gh release create ${{ matrix.tag }} --title ${{ matrix.tag }} --notes relay || true
+            gh release upload ${{ matrix.tag }} *.part --clobber
+            echo "upload_exit=$?" >> "diag-${{ matrix.tag }}.txt"
+          fi
+      - name: Commit diag
+        if: always()
+        run: |
+          set +e
+          git config user.name "relay-bot"
+          git config user.email "relay-bot@users.noreply.github.com"
+          git pull --rebase --autostash || true
+          git add "diag-${{ matrix.tag }}.txt" 2>/dev/null || true
+          git commit -m "diag ${{ matrix.tag }}" || true
+          for i in 1 2 3 4 5; do git push && break; git pull --rebase --autostash || true; sleep 3; done
