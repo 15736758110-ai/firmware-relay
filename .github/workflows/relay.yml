@@ -1,76 +1,40 @@
-name: firmware-relay
+name: relay
 on:
   push:
-    paths:
-      - 'queue/**.json'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  plan:
+  relay:
     runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.m.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 3
-      - id: m
-        run: |
-          python3 - > matrix.json <<'PY'
-          import json, glob, subprocess
-          files = subprocess.run(["git","diff","--name-only","HEAD~1","HEAD","--","queue"],capture_output=True,text=True).stdout.split()
-          files = [f for f in files if f.endswith('.json')]
-          if not files:
-              files = glob.glob('queue/*.json')
-          items = [json.load(open(f)) for f in files]
-          print(json.dumps({"include": items}))
-          PY
-          cat matrix.json
-          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
-  fetch:
-    needs: plan
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Relay
+      - name: Fetch alcatel
         run: |
           set +e
-          L=diag-${{ matrix.tag }}.txt
-          : > $L
-          echo "runner=$(uname -a)" >> $L
-          (sudo apt-get update -qq && sudo apt-get install -y -qq aria2) >> $L 2>&1
-          echo "apt_exit=$?" >> $L
-          command -v aria2c >> $L 2>&1
-          aria2c -x16 -s16 -k1M --max-tries=20 --retry-wait=5 --timeout=60 --file-allocation=none -o '${{ matrix.name }}' '${{ matrix.url }}' >> $L 2>&1
-          echo "aria2_exit=$?" >> $L
-          ls -l >> $L 2>&1
-          if [ -n '${{ matrix.sha256 }}' ]; then echo '${{ matrix.sha256 }}  ${{ matrix.name }}' | sha256sum -c - >> $L 2>&1; fi
-          if [ -n '${{ matrix.md5 }}' ]; then echo '${{ matrix.md5 }}  ${{ matrix.name }}' | md5sum -c - >> $L 2>&1; fi
-          echo "hash_exit=$?" >> $L
-          if [ -f '${{ matrix.name }}' ]; then split -b 1900M -d -a 2 --additional-suffix=.part '${{ matrix.name }}' '${{ matrix.tag }}_' >> $L 2>&1; echo "split_exit=$?" >> $L; fi
-          tail -40 $L
-      - name: Publish
+          N="images-hamachi-20150201-1.3.0.0-stock-venezuela.tar.xz"
+          : > diag.txt
+          curl -sSL --retry 5 --retry-delay 5 --max-time 900 -o "$N" "https://archive.org/download/images-hamachi-1.3.0.0-venezuela/images-hamachi-20150201-1.3.0.0-stock-venezuela.tar.xz" >> diag.txt 2>&1
+          echo "curl_exit=$?" >> diag.txt
+          ls -l "$N" >> diag.txt 2>&1
+          echo "c53131c02c7b02911ccb58a294e4c744  $N" | md5sum -c - >> diag.txt 2>&1
+          echo "md5_exit=$?" >> diag.txt
+          split -b 1900M -d -a 2 --additional-suffix=.part "$N" relay-alcatel_ >> diag.txt 2>&1
+          ls -l *.part >> diag.txt 2>&1
+          tail -20 diag.txt
+      - name: Release
         run: |
-          set +e
-          if ls *.part >/dev/null 2>&1; then
-            gh release create '${{ matrix.tag }}' --title '${{ matrix.tag }}' --notes relay || true
-            gh release upload '${{ matrix.tag }}' *.part --clobber
-            echo "upload_exit=$?" >> diag-${{ matrix.tag }}.txt
-          fi
+          gh release create relay-alcatel --title relay-alcatel --notes relay || true
+          gh release upload relay-alcatel *.part --clobber
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Commit diagnostics
+      - name: Commit diag
         if: always()
         run: |
           set +e
-          git config user.email "relay-bot@users.noreply.github.com"
           git config user.name "relay-bot"
-          git pull --rebase --autostash || true
-          git add -A diag-*.txt logs/ 2>/dev/null || true
-          git commit -m "diag ${{ matrix.tag }}" || true
+          git config user.email "relay-bot@users.noreply.github.com"
+          cp diag.txt diag-alcatel.txt 2>/dev/null
+          git add -A
+          git commit -m "diag" || true
           git push || true
