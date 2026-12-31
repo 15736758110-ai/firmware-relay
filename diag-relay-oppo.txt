@@ -3,7 +3,7 @@ ok relay-oppo_02.part 543282880
 ok relay-oppo_00.part 1992294400
 ok relay-oppo_01.part 1992294400
 py_exit=0
--rw-r--r-- 1 runner runner 1992294400 Dec 31 17:18 relay-oppo_00.part
--rw-r--r-- 1 runner runner 1992294400 Dec 31 17:18 relay-oppo_01.part
--rw-r--r-- 1 runner runner  543282880 Dec 31 17:18 relay-oppo_02.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 18:00 relay-oppo_00.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 18:01 relay-oppo_01.part
+-rw-r--r-- 1 runner runner  543282880 Dec 31 18:00 relay-oppo_02.part
 upload_exit=0
