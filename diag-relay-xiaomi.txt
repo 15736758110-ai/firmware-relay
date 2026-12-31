@@ -1,0 +1,23 @@
+size 6577037312 parts 4
+ok relay-xiaomi_03.part 600154112
+curl: (28) Operation timed out after 3000003 milliseconds with 1235531755 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000010 milliseconds with 1189115892 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000018 milliseconds with 1175910379 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000010 milliseconds with 1628993524 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000002 milliseconds with 1656010731 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000014 milliseconds with 1566750699 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000001 milliseconds with 1802729451 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000009 milliseconds with 1839446004 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000016 milliseconds with 1802745835 out of 1992294400 bytes received
+curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+curl: (28) Operation timed out after 3000002 milliseconds with 1667102699 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000025 milliseconds with 1677555691 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000015 milliseconds with 1669740532 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000000 milliseconds with 1380612075 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000000 milliseconds with 1393735659 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000005 milliseconds with 1462466548 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000064 milliseconds with 1174894571 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000005 milliseconds with 1172584427 out of 1992294400 bytes received
+curl: (28) Operation timed out after 3000030 milliseconds with 1188280308 out of 1992294400 bytes received
