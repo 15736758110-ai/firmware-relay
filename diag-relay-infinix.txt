@@ -1,0 +1,9 @@
+size 5414020636 parts 3
+ok relay-infinix_02.part 1429431836
+ok relay-infinix_01.part 1992294400
+ok relay-infinix_00.part 1992294400
+py_exit=0
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 17:19 relay-infinix_00.part
+-rw-r--r-- 1 runner runner 1992294400 Dec 31 17:18 relay-infinix_01.part
+-rw-r--r-- 1 runner runner 1429431836 Dec 31 17:18 relay-infinix_02.part
+upload_exit=0
